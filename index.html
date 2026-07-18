@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Πρόγραμμα 6 Μηνών — Θέλω, Κίνητρο, Στόχοι</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#232323">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="6 Μήνες">
+<style>
+  :root{
+    --cherry:#990011; --cherry-dark:#6B0C0C; --cherry-tint:#FBEAEA;
+    --navy:#1E2A44; --navy-dark:#141D30; --navy-tint:#EAEDF4;
+    --forest:#0F4C3A; --forest-dark:#0A342A; --forest-tint:#E8EFEA;
+    --charcoal:#232323; --offwhite:#F7F5F0; --gray:#5B5B5B; --gold:#B9922C;
+  }
+  *{box-sizing:border-box;}
+  body{ margin:0; font-family:'Calibri','Segoe UI',Arial,sans-serif; background:var(--offwhite); color:#2A2A2A; }
+  .wrap{ max-width:900px; margin:0 auto; padding:0 24px; }
+
+  .hero{ background:var(--charcoal); color:var(--offwhite); padding:56px 0 44px 0; position:relative; overflow:hidden; }
+  .hero::before{ content:""; position:absolute; top:-120px; right:-100px; width:320px; height:320px; border-radius:50%; background:#2E2E2E; }
+  .eyebrow{ font-size:12.5px; font-weight:700; letter-spacing:2.5px; text-transform:uppercase; color:#D9C089; margin-bottom:14px; }
+  h1{ font-family:'Cambria',serif; font-size:38px; margin:0 0 10px 0; position:relative; z-index:1;}
+  .hero p.sub{ font-size:16.5px; font-style:italic; color:#D9C089; margin:0 0 26px 0; max-width:620px; position:relative; z-index:1;}
+
+  .phase-legend{ display:flex; gap:14px; flex-wrap:wrap; position:relative; z-index:1;}
+  .phase-chip{ display:flex; align-items:center; gap:8px; background:#2E2E2E; padding:8px 14px; border-radius:20px; font-size:13px; }
+  .phase-chip .sw{ width:10px; height:10px; border-radius:50%; }
+
+  .progress-wrap{ background:#fff; border-radius:12px; padding:18px 22px; margin:-28px 0 30px 0; box-shadow:0 4px 16px rgba(0,0,0,.08); position:relative; z-index:2; }
+  .progress-top{ display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; font-size:13.5px; color:var(--gray); }
+  #progress-count{ font-weight:700; color:var(--charcoal); }
+  .bar-track{ height:10px; background:#EDEDED; border-radius:6px; overflow:hidden; }
+  .bar-fill{ height:100%; width:0%; background:linear-gradient(90deg, var(--cherry), var(--gold)); transition:width .3s ease; }
+
+  section{ padding:14px 0 44px 0; }
+
+  .month-block{ margin-bottom:34px; }
+  .month-header{
+    display:flex; align-items:center; gap:14px; padding:16px 20px; border-radius:12px; color:#fff;
+    cursor:pointer; user-select:none;
+  }
+  .month-header .mnum{ font-family:'Cambria',serif; font-size:22px; font-weight:700; }
+  .month-header .mtitle{ flex:1; }
+  .month-header .mtitle h2{ margin:0; font-size:19px; font-family:'Cambria',serif; }
+  .month-header .mtitle span{ font-size:12.5px; opacity:.85; }
+  .month-header .chevron{ font-size:18px; transition:transform .2s; }
+  .month-header.open .chevron{ transform:rotate(90deg); }
+
+  .month-body{ display:none; padding-top:16px; }
+  .month-body.open{ display:block; }
+
+  .week-card{
+    background:#fff; border-radius:12px; padding:20px 22px; margin-bottom:14px;
+    box-shadow:0 2px 10px rgba(0,0,0,.05); border-left:5px solid var(--gold);
+  }
+  .week-top{ display:flex; align-items:baseline; gap:10px; margin-bottom:6px; flex-wrap:wrap;}
+  .week-num{ font-family:'Cambria',serif; font-weight:700; font-size:14px; color:var(--gray); }
+  .week-title{ font-family:'Cambria',serif; font-weight:700; font-size:17px; color:var(--charcoal); }
+  .task-list{ margin:12px 0 0 0; padding:0; list-style:none; }
+  .task-item{ display:flex; align-items:flex-start; gap:10px; margin-bottom:9px; }
+  .task-item input[type=checkbox]{ width:18px; height:18px; margin-top:2px; flex:none; accent-color:var(--gold); cursor:pointer;}
+  .task-item label{ font-size:14.5px; line-height:1.45; cursor:pointer; }
+  .task-item.checked label{ color:#999; text-decoration:line-through; }
+  .reflection{
+    margin-top:12px; padding:10px 14px; background:var(--offwhite); border-radius:8px;
+    font-size:13.5px; font-style:italic; color:var(--gray);
+  }
+  .reflection b{ font-style:normal; color:var(--charcoal); }
+
+  footer{ text-align:center; padding:30px 0 50px 0; color:#999; font-size:12.5px; }
+
+  @media (max-width:600px){
+    h1{font-size:28px;}
+    .month-header .mtitle h2{font-size:16px;}
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Πρόγραμμα Αθλητικής Ψυχολογίας · 6 Μήνες</div>
+    <h1>Θέλω, Κίνητρο, Στόχοι</h1>
+    <p class="sub">Ένα πρόγραμμα 24 εβδομάδων με συγκεκριμένα εβδομαδιαία tasks, βασισμένο στην έρευνα για grit, αναπτυξιακή νοοτροπία, αυτοπροσδιορισμό και στοχοθεσία — με στόχο την πραγματική βελτίωση της απόδοσής σου.</p>
+    <div class="phase-legend">
+      <div class="phase-chip"><span class="sw" style="background:var(--cherry)"></span> Μήνες 1–2 · Το Θέλω</div>
+      <div class="phase-chip"><span class="sw" style="background:var(--navy)"></span> Μήνες 3–4 · Το Κίνητρο</div>
+      <div class="phase-chip"><span class="sw" style="background:var(--forest)"></span> Μήνες 5–6 · Οι Στόχοι</div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="progress-wrap">
+    <div class="progress-top">
+      <span>Συνολική πρόοδος προγράμματος</span>
+      <span><span id="progress-count">0</span> / <span id="progress-total">0</span> tasks</span>
+    </div>
+    <div class="bar-track"><div class="bar-fill" id="bar-fill"></div></div>
+    <div style="text-align:right; margin-top:10px;">
+      <button id="reset-btn" style="background:none; border:none; color:var(--gray); font-size:12px; cursor:pointer; text-decoration:underline; padding:4px;">Επαναφορά προόδου</button>
+    </div>
+  </div>
+</div>
+
+<section>
+  <div class="wrap" id="program-root"></div>
+</section>
+
+<footer>Θέλω, Κίνητρο, Στόχοι — Πρόγραμμα 6 Μηνών για Αθλητές</footer>
+
+<script>
+const PHASES = {
+  A: { color: "990011", label: "Το Θέλω" },
+  B: { color: "1E2A44", label: "Το Κίνητρο" },
+  C: { color: "0F4C3A", label: "Οι Στόχοι" },
+};
+
+const MONTHS = [
+  {
+    num: 1, phase: "A", title: "Θεμελίωση του Θέλω", sub: "Grit, αναπτυξιακή νοοτροπία, στοχευμένη εξάσκηση",
+    weeks: [
+      { title: "Γνωριμία με το Grit", tasks: [
+          "Γράψε σε μία σελίδα το προσωπικό σου «γιατί»: τι σημασία έχει το άθλημα για σένα, πέρα από γονείς ή προπονητή.",
+          "Σε δύο προπονήσεις αυτή την εβδομάδα, σημείωσε νοερά πότε νιώθεις πραγματικό ενδιαφέρον και πότε απλή υποχρέωση."
+        ], reflection: "Τι σε τραβάει πραγματικά σε αυτό το άθλημα, πέρα από τα αποτελέσματα;" },
+      { title: "Αναπτυξιακή Νοοτροπία", tasks: [
+          "Μετά από κάθε προπόνηση, γράψε ένα λάθος και τι σου «δείχνει» ότι χρειάζεται δουλειά — όχι πώς σε κάνει να νιώθεις.",
+          "Για μία εβδομάδα, αντικατέστησε το «δεν είμαι αρκετά καλός» με «τι χρειάζεται δουλειά εδώ;»"
+        ], reflection: "Πώς αντέδρασες στην τελευταία σου αποτυχία ή ήττα;" },
+      { title: "Στοχευμένη Εξάσκηση", tasks: [
+          "Διάλεξε μία συγκεκριμένη αδυναμία και αφιέρωσε 15 λεπτά στοχευμένης εξάσκησης πάνω σε αυτήν σε κάθε προπόνηση.",
+          "Ζήτα από τον προπονητή σου feedback ειδικά για αυτό το σημείο."
+        ], reflection: "Ένιωσες τη διαφορά ανάμεσα σε «στοχευμένη εξάσκηση» και απλή επανάληψη;" },
+      { title: "Αξιολόγηση Μήνα 1", tasks: [
+          "Κράτα 7ήμερο ημερολόγιο με μία πρόταση κάθε μέρα για το πώς αντέδρασες σε μια δυσκολία.",
+          "Συζήτησε με τον προπονητή σου: το κλίμα στην ομάδα εστιάζει στη μάθηση ή στη σύγκριση;"
+        ], reflection: "Ποιο από τα 4 στοιχεία του grit (ενδιαφέρον, εξάσκηση, σκοπός, ελπίδα) είναι το πιο αδύναμο σε σένα αυτή τη στιγμή;" },
+    ]
+  },
+  {
+    num: 2, phase: "A", title: "Εμβάθυνση στο Θέλω", sub: "Σκοπός, συνέπεια στον χρόνο, feedback",
+    weeks: [
+      { title: "Σκοπός πέρα από το αποτέλεσμα", tasks: [
+          "Γράψε γιατί το άθλημά σου έχει νόημα για σένα, ανεξάρτητα από νίκες ή ήττες.",
+          "Μοιράσου αυτή τη σκέψη με τον προπονητή ή έναν συναθλητή σου."
+        ], reflection: "Θα συνέχιζες αυτό το άθλημα αν δεν υπήρχαν καθόλου αγώνες ή βαθμολογίες;" },
+      { title: "Το μοτίβο σε βάθος μηνών", tasks: [
+          "Κατέγραψε πόσες φορές αυτόν τον μήνα επέστρεψες στην προπόνηση μετά από μια δύσκολη μέρα.",
+          "Σημείωσε μία φορά που σκέφτηκες να τα παρατήσεις — και τι σε κράτησε."
+        ], reflection: "Το ενδιαφέρον σου για το άθλημα είναι σταθερό στον χρόνο, ή εξαρτάται πολύ από τη διάθεση της ημέρας;" },
+      { title: "Feedback ως εργαλείο", tasks: [
+          "Ζήτα ενεργά feedback από τον προπονητή σου τρεις φορές αυτή την εβδομάδα, χωρίς να το πάρεις προσωπικά.",
+          "Γράψε ένα feedback που έλαβες και τι συγκεκριμένα θα αλλάξεις."
+        ], reflection: "Ένιωσες το feedback ως απειλή ή ως πληροφορία αυτή την εβδομάδα;" },
+      { title: "Αξιολόγηση Φάσης Α΄", tasks: [
+          "Ξαναδιάβασε το ημερολόγιο grit των δύο μηνών· σημείωσε τι άλλαξε στον τρόπο που αντιδράς σε δυσκολίες.",
+          "Γράψε μία πρόταση: «Το θέλω μου φέτος στηρίζεται σε…»"
+        ], reflection: "Πιστεύεις πια πιο πολύ ότι η ικανότητά σου καλλιεργείται με προσπάθεια απ' ό,τι πριν δύο μήνες;" },
+    ]
+  },
+  {
+    num: 3, phase: "B", title: "Το Κίνητρο: Το Φάσμα", sub: "Αυτοπροσδιορισμός, οι 3 ανάγκες, προσανατολισμός",
+    weeks: [
+      { title: "Χαρτογράφηση κινήτρου", tasks: [
+          "Για κάθε προπόνηση της εβδομάδας, σημείωσε αν το κίνητρό σου ήταν πιο κοντά στο «πρέπει» ή στο «θέλω».",
+          "Εντόπισε μία στιγμή ελεγχόμενου κινήτρου και μία αυτόνομου — τι διέφερε;"
+        ], reflection: "Πού βρίσκεσαι συνήθως στο φάσμα: ελεγχόμενο ή αυτόνομο κίνητρο;" },
+      { title: "Οι 3 ψυχολογικές ανάγκες", tasks: [
+          "Βαθμολόγησε 1–10 πόσο νιώθεις αυτονομία, ικανότητα και σύνδεση αυτή την εβδομάδα στην προπόνηση.",
+          "Αν κάποιο σκορ είναι χαμηλό, συζήτησέ το ανοιχτά με τον προπονητή σου."
+        ], reflection: "Ποια από τις τρεις ανάγκες (αυτονομία, ικανότητα, σύνδεση) χρειάζεται περισσότερη προσοχή αυτή τη στιγμή;" },
+      { title: "Προσανατολισμός στη μάθηση", tasks: [
+          "Εντόπισε έναν στόχο σύγκρισης («να είμαι καλύτερος από τον Χ») και μετέτρεψέ τον σε στόχο προσωπικής βελτίωσης.",
+          "Σε έναν αγώνα ή τεστ αυτή την εβδομάδα, εστίασε συνειδητά στη δική σου πρόοδο, όχι στη σύγκριση."
+        ], reflection: "Πώς άλλαξε η ένταση του άγχους σου όταν εστίασες στη μάθηση αντί στη σύγκριση;" },
+      { title: "Αξιολόγηση Μήνα 3", tasks: [
+          "Συζήτησε με τον προπονητή σου πώς αντιλαμβάνεσαι το κλίμα της ομάδας — μάθηση ή σύγκριση.",
+          "Γράψε μία αλλαγή που θα ήθελες στο κλίμα προπόνησης, και πρότεινέ τη."
+        ], reflection: "Το κλίμα γύρω σου σε βοηθά ή σε δυσκολεύει να διατηρήσεις αυτόνομο κίνητρο;" },
+    ]
+  },
+  {
+    num: 4, phase: "B", title: "Προστασία του Κινήτρου", sub: "Burnout, επικοινωνία, βιωσιμότητα",
+    weeks: [
+      { title: "Πρώιμα σημάδια εξουθένωσης", tasks: [
+          "Κάνε καθημερινό check-in 1–10 σε κούραση, απόλαυση και αίσθηση προόδου.",
+          "Αν κάποιο σκορ είναι σταθερά χαμηλό, γράψε το και μίλα το σε κάποιον έμπιστο."
+        ], reflection: "Νιώθεις πιο κοντά στην εξάντληση ή στην πρόοδο αυτή την εβδομάδα;" },
+      { title: "Ανοιχτή επικοινωνία", tasks: [
+          "Πες στον προπονητή σου ένα πράγμα που σε βοηθά και ένα που σε εξαντλεί ψυχολογικά.",
+          "Ζήτα μία μικρή προσαρμογή στο πρόγραμμα, αν χρειάζεται."
+        ], reflection: "Πόσο εύκολο σου φάνηκε να εκφράσεις αυτό που νιώθεις;" },
+      { title: "Διαχείριση χαμηλού κινήτρου", tasks: [
+          "Αν νιώσεις χαμηλό κίνητρο κάποια μέρα, όρισε έναν πολύ μικρό, αυτόνομο στόχο μόνο για εκείνη τη μέρα.",
+          "Σημείωσε αν αυτό βοήθησε να ξεπεράσεις τη δυσκολία."
+        ], reflection: "Τι λειτουργεί καλύτερα για σένα όταν το κίνητρο πέφτει;" },
+      { title: "Αξιολόγηση Φάσης Β΄", tasks: [
+          "Ξαναδιάβασε τις σημειώσεις των 4 εβδομάδων· εντόπισε μοτίβα στο κίνητρό σου.",
+          "Γράψε μία πρόταση για το πώς θα προστατεύσεις το κίνητρό σου τους επόμενους μήνες."
+        ], reflection: "Πιστεύεις ότι το κίνητρό σου βρίσκεται σε πιο σταθερό ή πιο ασταθές σημείο σε σχέση με τον προηγούμενο μήνα;" },
+    ]
+  },
+  {
+    num: 5, phase: "C", title: "Οι Στόχοι: Σχεδιασμός", sub: "Τύποι στόχων, SMART, τα 5 στοιχεία",
+    weeks: [
+      { title: "Στόχος αποτελέσματος", tasks: [
+          "Όρισε 1–2 στόχους αποτελέσματος για τη σεζόν που πραγματικά σε εμπνέουν.",
+          "Γράψε γιατί αυτός ο στόχος έχει νόημα προσωπικά για σένα."
+        ], reflection: "Ο στόχος αυτός είναι πραγματικά δικός σου, ή έχει επιβληθεί από κάποιον άλλον;" },
+      { title: "Στόχοι απόδοσης (SMART)", tasks: [
+          "Μετέτρεψε τον στόχο αποτελέσματος σε 2–3 μετρήσιμους στόχους απόδοσης, με τη λογική SMART.",
+          "Όρισε συγκεκριμένη προθεσμία για κάθε στόχο απόδοσης."
+        ], reflection: "Ο στόχος απόδοσης που έγραψες είναι αρκετά συγκεκριμένος ώστε να τον μετρήσεις σε 4 εβδομάδες;" },
+      { title: "Στόχοι διαδικασίας", tasks: [
+          "Όρισε 2 στόχους διαδικασίας που θα εφαρμόζεις σε κάθε προπόνηση (π.χ. τεχνική λεπτομέρεια, ρουτίνα προθέρμανσης).",
+          "Δοκίμασέ τους σε όλες τις προπονήσεις της εβδομάδας."
+        ], reflection: "Ένιωσες πιο συγκεντρωμένος όταν εστίασες σε κάτι που ελέγχεις πλήρως;" },
+      { title: "Έλεγχος των 5 στοιχείων", tasks: [
+          "Αξιολόγησε τους στόχους σου ως προς σαφήνεια, πρόκληση, δέσμευση, feedback και πολυπλοκότητα.",
+          "Αναθεώρησε όποιον στόχο δεν πληροί κάποιο από τα 5 στοιχεία."
+        ], reflection: "Ποιο από τα 5 στοιχεία λείπει πιο συχνά από τους στόχους σου;" },
+    ]
+  },
+  {
+    num: 6, phase: "C", title: "Εφαρμογή & Παρακολούθηση", sub: "Ημερολόγιο προόδου, feedback, τελική αξιολόγηση",
+    weeks: [
+      { title: "Ημερολόγιο προόδου", tasks: [
+          "Κράτα καθημερινό ημερολόγιο για τους στόχους διαδικασίας — πέτυχες ή όχι, σε λίγες λέξεις.",
+          "Στο τέλος της εβδομάδας, δες τη συνολική εικόνα: σε ποιες μέρες ήσουν πιο συνεπής;"
+        ], reflection: "Το ημερολόγιο σού έδειξε κάτι που δεν είχες προσέξει;" },
+      { title: "Τακτικό feedback", tasks: [
+          "Κλείσε σύντομη εβδομαδιαία συνάντηση με τον προπονητή σου για αναθεώρηση της προόδου.",
+          "Ζήτα συγκεκριμένο feedback πάνω στους στόχους διαδικασίας που έχεις θέσει."
+        ], reflection: "Το feedback που έλαβες σε βοήθησε να προσαρμόσεις κάτι συγκεκριμένο;" },
+      { title: "Διαχείριση άγχους στόχου", tasks: [
+          "Αν νιώθεις υπερβολικό άγχος πριν από αγώνα, περιόρισε προσωρινά την εστίασή σου σε 1 στόχο αποτελέσματος.",
+          "Πριν τον επόμενο αγώνα, επανάλαβε νοερά μόνο τους στόχους διαδικασίας σου, όχι το τελικό αποτέλεσμα."
+        ], reflection: "Άλλαξε το επίπεδο άγχους σου όταν εστίασες στη διαδικασία αντί στο αποτέλεσμα;" },
+      { title: "Τελική Αξιολόγηση Προγράμματος", tasks: [
+          "Ξαναδιάβασε τις σημειώσεις και των 6 μηνών: τι άλλαξε στο θέλω, το κίνητρο και τους στόχους σου;",
+          "Γράψε 3 συγκεκριμένες συνήθειες από αυτό το πρόγραμμα που θα κρατήσεις και μετά το τέλος του."
+        ], reflection: "Αν έπρεπε να διαλέξεις ένα πράγμα που έμαθες για τον εαυτό σου ως αθλητή αυτούς τους 6 μήνες, ποιο θα ήταν;" },
+    ]
+  },
+];
+
+const STORAGE_KEY = "program-6minon-progress-v1";
+
+function loadProgress() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    return raw ? JSON.parse(raw) : {};
+  } catch (e) {
+    return {};
+  }
+}
+
+function saveProgress(data) {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+  } catch (e) {
+    // storage unavailable or full — silently ignore
+  }
+}
+
+const savedProgress = loadProgress();
+
+const root = document.getElementById("program-root");
+let totalTasks = 0;
+
+MONTHS.forEach((month, mi) => {
+  const phase = PHASES[month.phase];
+  const monthBlock = document.createElement("div");
+  monthBlock.className = "month-block";
+
+  const header = document.createElement("div");
+  header.className = "month-header";
+  header.style.background = "#" + phase.color;
+  header.innerHTML = `
+    <div class="mnum">Μ${month.num}</div>
+    <div class="mtitle">
+      <h2>${month.title}</h2>
+      <span>${month.sub}</span>
+    </div>
+    <div class="chevron">\u203A</div>
+  `;
+
+  const body = document.createElement("div");
+  body.className = "month-body";
+  if (mi === 0) { body.classList.add("open"); header.classList.add("open"); }
+
+  month.weeks.forEach((week, wi) => {
+    const weekNum = (month.num - 1) * 4 + wi + 1;
+    const card = document.createElement("div");
+    card.className = "week-card";
+    card.style.borderLeftColor = "#" + phase.color;
+
+    let tasksHtml = "";
+    week.tasks.forEach((task, ti) => {
+      const id = `w${weekNum}-t${ti}`;
+      totalTasks++;
+      const isChecked = savedProgress[id] === true;
+      tasksHtml += `
+        <li class="task-item${isChecked ? " checked" : ""}" data-id="${id}">
+          <input type="checkbox" id="${id}"${isChecked ? " checked" : ""}>
+          <label for="${id}">${task}</label>
+        </li>`;
+    });
+
+    card.innerHTML = `
+      <div class="week-top">
+        <span class="week-num">ΕΒΔΟΜΑΔΑ ${weekNum}</span>
+        <span class="week-title">${week.title}</span>
+      </div>
+      <ul class="task-list">${tasksHtml}</ul>
+      <div class="reflection"><b>Στοχασμός:</b> ${week.reflection}</div>
+    `;
+    body.appendChild(card);
+  });
+
+  header.addEventListener("click", () => {
+    header.classList.toggle("open");
+    body.classList.toggle("open");
+  });
+
+  monthBlock.appendChild(header);
+  monthBlock.appendChild(body);
+  root.appendChild(monthBlock);
+});
+
+document.getElementById("progress-total").textContent = totalTasks;
+
+function updateProgress(){
+  const checked = document.querySelectorAll('.task-item input[type=checkbox]:checked').length;
+  document.getElementById("progress-count").textContent = checked;
+  const pct = totalTasks ? Math.round((checked / totalTasks) * 100) : 0;
+  document.getElementById("bar-fill").style.width = pct + "%";
+}
+
+root.addEventListener("change", (e) => {
+  if (e.target.matches('input[type=checkbox]')) {
+    const item = e.target.closest(".task-item");
+    const id = item.getAttribute("data-id");
+    item.classList.toggle("checked", e.target.checked);
+    savedProgress[id] = e.target.checked;
+    saveProgress(savedProgress);
+    updateProgress();
+  }
+});
+
+updateProgress();
+
+document.getElementById("reset-btn").addEventListener("click", () => {
+  if (confirm("Να διαγραφεί όλη η αποθηκευμένη πρόοδος; Αυτή η ενέργεια δεν αναιρείται.")) {
+    localStorage.removeItem(STORAGE_KEY);
+    location.reload();
+  }
+});
+
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("sw.js").catch(() => {});
+  });
+}
+</script>
+
+</body>
+</html>
